@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Recanati Family — Seven Centuries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Courier+Prime:wght@400;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213d; --navy2:#1f3260; --gold:#c9a227; --gold-soft:#e8d48b;
+  --cream:#faf6ea; --paper:#fffdf6; --ink:#1d1d1d; --muted:#5d5a52; --rule:#d8cfb4;
+  --red:#8b2c2c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.2}
+.mono{font-family:'Courier Prime',monospace}
+a{color:var(--navy2)}
+
+/* Masthead */
+header.mast{background:var(--navy);color:var(--cream);text-align:center;padding:28px 20px 0;border-bottom:6px double var(--gold)}
+.mast .kicker{font-family:'Courier Prime',monospace;letter-spacing:.3em;font-size:13px;color:var(--gold-soft);text-transform:uppercase}
+.mast h1{color:var(--cream);font-size:clamp(42px,7vw,78px);margin:6px 0 4px;font-weight:900;letter-spacing:.01em}
+.mast h1 span{color:var(--gold)}
+.mast .sub{font-style:italic;font-family:'Playfair Display',serif;font-size:21px;color:#e9e3cf;margin:0 auto 18px;max-width:820px}
+.mast .dateline{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto;border-top:1px solid #3c4d75;padding:8px 4px;font-family:'Courier Prime',monospace;font-size:13px;color:var(--gold-soft);flex-wrap:wrap;gap:6px}
+
+/* View toggle */
+.toggle{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;justify-content:center;gap:0;padding:10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.toggle button{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;padding:10px 26px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer}
+.toggle button:first-child{border-radius:30px 0 0 30px}
+.toggle button:last-child{border-radius:0 30px 30px 0;border-left:none}
+.toggle button.active{background:var(--navy);color:var(--gold-soft)}
+.toggle button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+main{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+.view{display:none}.view.active{display:block}
+
+/* Glance */
+.lede{font-size:21px;max-width:900px;margin:6px auto 26px;text-align:center;color:var(--muted)}
+.lede b{color:var(--navy)}
+.journey{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--gold);padding:18px 14px 12px;margin-bottom:28px}
+.journey h3{margin:0 0 12px;text-align:center;font-size:20px;letter-spacing:.05em}
+.route{display:flex;align-items:stretch;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.stop{flex:1 1 140px;text-align:center;padding:10px 6px;cursor:pointer;border-radius:8px;transition:background .15s}
+.stop:hover,.stop:focus-visible{background:#f1e9cf;outline:none}
+.stop .dot{width:22px;height:22px;border-radius:50%;background:var(--navy);border:4px solid var(--gold);margin:0 auto 6px}
+.stop .place{font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:var(--navy)}
+.stop .when{font-family:'Courier Prime',monospace;font-size:14px;color:var(--red)}
+.stop .what{font-size:15px;color:var(--muted);line-height:1.35}
+.arrow{align-self:center;color:var(--gold);font-size:26px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:30px}
+.stat{background:var(--navy);color:var(--cream);padding:14px;text-align:center;border-bottom:4px solid var(--gold)}
+.stat .n{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold-soft);line-height:1.1}
+.stat .l{font-size:15px;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--navy);padding:20px 22px 18px;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s, box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,33,61,.15);outline:none}
+.card .num{font-family:'Courier Prime',monospace;color:var(--red);font-size:14px;letter-spacing:.15em}
+.card h2{margin:4px 0 2px;font-size:26px}
+.card .era{font-family:'Courier Prime',monospace;font-size:14px;color:var(--muted);margin-bottom:8px}
+.card ul{margin:6px 0 12px;padding-left:20px}
+.card li{margin-bottom:5px}
+.card .more{margin-top:auto;align-self:flex-start;font-family:'Playfair Display',serif;font-weight:700;background:var(--gold);color:var(--navy);border:none;padding:9px 18px;font-size:17px;cursor:pointer;border-radius:4px}
+.card .more:hover{background:var(--navy);color:var(--gold-soft)}
+.caution{margin-top:28px;background:#fff4e0;border-left:6px solid var(--red);padding:14px 18px;font-size:18px}
+
+/* Depth */
+.depth-wrap{display:grid;grid-template-columns:230px 1fr;gap:34px}
+nav.toc{position:sticky;top:78px;align-self:start;font-size:16px}
+nav.toc h4{margin:0 0 8px;font-size:15px;letter-spacing:.15em;text-transform:uppercase;font-family:'Courier Prime',monospace;color:var(--red)}
+nav.toc a{display:block;padding:6px 10px;text-decoration:none;color:var(--navy);border-left:3px solid transparent}
+nav.toc a:hover,nav.toc a.on{border-left-color:var(--gold);background:#f1e9cf}
+section.chap{background:var(--paper);border:1px solid var(--rule);padding:26px 32px;margin-bottom:26px}
+section.chap > .chapno{font-family:'Courier Prime',monospace;color:var(--red);letter-spacing:.2em;font-size:14px}
+section.chap > h2{font-size:34px;margin:4px 0 12px;border-bottom:2px solid var(--gold);padding-bottom:8px}
+section.chap h3{font-size:23px;margin:24px 0 6px}
+.box{background:#f3eedd;border-left:5px solid var(--gold);padding:12px 18px;margin:16px 0}
+.box .bt{font-family:'Courier Prime',monospace;font-size:14px;letter-spacing:.12em;color:var(--red);text-transform:uppercase;display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:17px}
+th{background:var(--navy);color:var(--gold-soft);font-family:'Courier Prime',monospace;font-weight:700;text-align:left;padding:8px 10px;font-size:14px;letter-spacing:.06em}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:#faf5e6}
+.note{font-size:15px;color:var(--muted);font-style:italic}
+
+/* Trees */
+.tree{margin:18px 0 6px;text-align:center;overflow-x:auto;padding-bottom:6px}
+.node{display:inline-block;background:#fff;border:2px solid var(--navy);border-radius:6px;padding:8px 12px;min-width:150px;max-width:230px;font-size:15px;line-height:1.35;vertical-align:top}
+.node b{font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);display:block}
+.node i{color:var(--red);font-style:normal;font-family:'Courier Prime',monospace;font-size:13px}
+.node.root{background:var(--navy);color:var(--cream);border-color:var(--gold)}
+.node.root b{color:var(--gold-soft)}
+.node.root i{color:var(--gold-soft)}
+.node.lost{border-color:var(--red);background:#fbeeee}
+.node.inferred{border-style:dashed}
+.vline{width:2px;height:20px;background:var(--navy);margin:0 auto}
+.vline.dash{background:none;border-left:2px dashed var(--red);width:0}
+.kids{display:flex;justify-content:center;gap:10px;flex-wrap:nowrap;min-width:max-content;margin:0 auto;position:relative;padding-top:20px}
+.kids::before{content:"";position:absolute;top:0;left:8%;right:8%;border-top:2px solid var(--navy)}
+.kids.dash::before{border-top:2px dashed var(--red)}
+.kid{display:flex;flex-direction:column;align-items:center;position:relative}
+.kid::before{content:"";position:absolute;top:-20px;left:50%;height:20px;border-left:2px solid var(--navy)}
+.kids.dash .kid::before{border-left:2px dashed var(--red)}
+.kid .sub{display:flex;gap:4px;margin-top:0;flex-wrap:nowrap;justify-content:center}
+.kid > .node{min-width:120px;max-width:165px}
+.kid .sub .node{min-width:78px;max-width:100px;font-size:12.5px;padding:5px 6px}
+.kid .sub .node b{font-size:15px}
+.chain{display:flex;flex-direction:column;align-items:center}
+.chain .gen{display:flex;align-items:center;gap:10px}
+.chain .g{font-family:'Courier Prime',monospace;color:var(--gold);font-weight:700;font-size:18px;width:28px;text-align:right}
+.legend{font-size:15px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-block;width:30px;border-top:2px solid var(--navy);vertical-align:middle;margin:0 6px}
+.legend span.d{border-top:2px dashed var(--red)}
+
+/* Timeline */
+.era-h{font-family:'Courier Prime',monospace;letter-spacing:.15em;color:var(--red);margin:22px 0 8px;font-size:15px}
+.tl{border-left:3px solid var(--gold);margin-left:70px;padding-left:0}
+.ev{position:relative;padding:6px 0 10px 22px}
+.ev::before{content:"";position:absolute;left:-9px;top:14px;width:14px;height:14px;border-radius:50%;background:var(--navy);border:2px solid var(--gold)}
+.ev .y{position:absolute;left:-84px;top:7px;width:66px;text-align:right;font-family:'Courier Prime',monospace;font-weight:700;color:var(--navy);font-size:16px}
+.ev .t{font-weight:600;color:var(--navy)}
+.ev .d{font-size:16px;color:var(--muted)}
+.sources li{font-size:15px;margin-bottom:6px;word-break:break-word}
+
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(10,16,32,.62);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:30px 14px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:var(--paper);max-width:900px;width:100%;border-top:8px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative;animation:pop .2s ease-out}
+@keyframes pop{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.modal .mbar{position:sticky;top:0;background:var(--navy);color:var(--cream);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;gap:10px;z-index:2}
+.modal .mbar .mt{font-family:'Courier Prime',monospace;font-size:14px;letter-spacing:.15em;color:var(--gold-soft)}
+.modal .mbar button{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;border:1px solid var(--gold);background:transparent;color:var(--gold-soft);padding:6px 12px;cursor:pointer;border-radius:4px}
+.modal .mbar button:hover{background:var(--gold);color:var(--navy)}
+.modal .mbody{padding:10px 30px 30px}
+.modal .mbody section.chap{border:none;padding:0;margin:0;background:none}
+.modal .mfoot{display:flex;justify-content:space-between;padding:0 30px 24px;gap:10px}
+.modal .mfoot button{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;padding:8px 14px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer;border-radius:4px}
+.modal .mfoot button:hover{background:var(--navy);color:var(--gold-soft)}
+
+footer{text-align:center;font-size:14px;color:var(--muted);padding:20px;border-top:1px solid var(--rule)}
+
+@media (max-width:860px){
+  .depth-wrap{grid-template-columns:1fr}
+  nav.toc{position:static;display:flex;flex-wrap:wrap;gap:4px}
+  nav.toc h4{width:100%}
+  .arrow{display:none}
+  section.chap{padding:20px 18px}
+  .modal .mbody{padding:10px 16px 20px}
+  .tl{margin-left:58px}
+}
+@media print{.toggle,.overlay,nav.toc{display:none!important}.view{display:block!important}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="kicker">A Genealogical &amp; Historical Study</div>
+  <h1>The <span>Recanati</span> Family</h1>
+  <p class="sub">Seven centuries of scholarship, commerce and banking — from the Marche and Ferrara to Salonica and Tel Aviv</p>
+  <div class="dateline"><span>Recanati · Ferrara · Livorno · Salonica · Palestine</span><span>Compiled December 2026</span></div>
+</header>
+
+<div class="toggle" role="tablist">
+  <button id="btnGlance" class="active" role="tab" aria-selected="true" onclick="showView('glance')">At a Glance</button>
+  <button id="btnDepth" role="tab" aria-selected="false" onclick="showView('depth')">In Depth</button>
+</div>
+
+<main>
+<!-- ============ AT A GLANCE ============ -->
+<div id="glance" class="view active">
+  <p class="lede">One place-name carried across <b>seven centuries</b>: a medieval mystic, a dynasty of Italian rabbis, a merchant family of Ottoman Salonica, and the founders of <b>Israel Discount Bank</b>. Tap any card or place for the full story.</p>
+
+  <div class="journey">
+    <h3>The Journey of a Name</h3>
+    <div class="route">
+      <div class="stop" tabindex="0" data-open="sage"><div class="dot"></div><div class="place">Recanati</div><div class="when">c. 1250–1310</div><div class="what">The kabbalist sage gives the family its name</div></div>
+      <div class="arrow">→</div>
+      <div class="stop" tabindex="0" data-open="italy"><div class="dot"></div><div class="place">Ferrara</div><div class="when">1624–1800s</div><div class="what">Six generations of rabbis</div></div>
+      <div class="arrow">→</div>
+      <div class="stop" tabindex="0" data-open="italy"><div class="dot"></div><div class="place">Livorno · Pesaro · Venice</div><div class="when">1500s–1800s</div><div class="what">Bankers, physicians, printers</div></div>
+      <div class="arrow">→</div>
+      <div class="stop" tabindex="0" data-open="salonica"><div class="dot"></div><div class="place">Salonica</div><div class="when">1800s–1934</div><div class="what">Tobacco, trade and Zionist leadership</div></div>
+      <div class="arrow">→</div>
+      <div class="stop" tabindex="0" data-open="palestine"><div class="dot"></div><div class="place">Tel Aviv</div><div class="when">1934 →</div><div class="what">The bank, the business school, the heritage center</div></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">1523</div><div class="l">Sage's Torah commentary printed in Venice</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">generations of Ferrara rabbis</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">children of Samuel &amp; Bayya in Salonica</div></div>
+    <div class="stat"><div class="n">£P 60,000</div><div class="l">starting capital of the bank, 5 April 1935</div></div>
+    <div class="stat"><div class="n">68 yrs</div><div class="l">of family involvement in the bank, ended 2003</div></div>
+  </div>
+
+  <div class="cards">
+    <div class="card" tabindex="0" data-open="intro">
+      <div class="num">CHAPTER ONE</div><h2>A Name Across Seven Centuries</h2><div class="era">Overview</div>
+      <ul>
+        <li>Surname comes from a hill town in the Marche (Papal States)</li>
+        <li>Variants: Recanati, Rekanati, Recanati Zucconi</li>
+        <li>Two anchors: a scholarly line in Italy and a commercial dynasty in Salonica</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="sage">
+      <div class="num">CHAPTER TWO</div><h2>The Medieval Sage</h2><div class="era">Menahem ben Benjamin · c. 1250–c. 1310</div>
+      <ul>
+        <li>First Italian kabbalist of the Spanish theosophical school</li>
+        <li>Magnum opus: <i>Perush al ha-Torah</i>, printed Venice 1523</li>
+        <li>Claimed ancestor of the family — by tradition</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="italy">
+      <div class="num">CHAPTER THREE</div><h2>The Italian Branches</h2><div class="era">16th – 19th century</div>
+      <ul>
+        <li>Ferrara: rabbinical dynasty from 1624</li>
+        <li>Pesaro &amp; Livorno: bankers, physicians, printers</li>
+        <li>Venice: Recanati Zucconi patricians (probably separate)</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="salonica">
+      <div class="num">CHAPTER FOUR</div><h2>Salonica</h2><div class="era">Samuel, Bayya &amp; their children</div>
+      <ul>
+        <li>Tobacco and trade; leading Jewish elite family</li>
+        <li>Avraham: journalist, Zionist, deputy mayor (1929)</li>
+        <li>Leon: teacher, merchant, community president (1933)</li>
+        <li>1943: community destroyed; Rivqa perished at Auschwitz</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="palestine">
+      <div class="num">CHAPTER FIVE</div><h2>The Move to Palestine</h2><div class="era">1934 – 1945</div>
+      <ul>
+        <li>Leon emigrates end of 1934</li>
+        <li>Founds Palestine Discount Bank, 5 April 1935</li>
+        <li>Rescues hundreds from Greece by small boat, 1941–44</li>
+        <li>Dies 13 Oct 1945, aged 55</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="descendants">
+      <div class="num">CHAPTER SIX</div><h2>The Descendants</h2><div class="era">Harry · Daniel · Yaakov · Raphael &amp; heirs</div>
+      <ul>
+        <li>Four sons lead the bank and shipping</li>
+        <li>Recanati Business School, Tel Aviv University (1966)</li>
+        <li>2003: IDB stake sold for $434 million</li>
+        <li>2011: Salonika Jewry Heritage Center</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="chronology">
+      <div class="num">CHAPTER SEVEN</div><h2>Chronology</h2><div class="era">c. 1250 – 2011</div>
+      <ul>
+        <li>From the sage's birth to the heritage center</li>
+        <li>Medieval/early modern and Salonica/Palestine eras</li>
+        <li>35 dated milestones</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+    <div class="card" tabindex="0" data-open="sources">
+      <div class="num">CHAPTER EIGHT</div><h2>Sources &amp; Uncertainty</h2><div class="era">What is proven, and what is tradition</div>
+      <ul>
+        <li>Conflicting dates side by side</li>
+        <li>Descent from the sage is not documented link by link</li>
+        <li>25 cited sources</li>
+      </ul>
+      <button class="more">Read in depth ›</button>
+    </div>
+  </div>
+
+  <div class="caution"><b>A caution on descent.</b> The link between the medieval sage and the modern Salonica/Tel Aviv family rests on family tradition reported in reference works — the generations from the 14th to the 19th century cannot be traced document by document.</div>
+</div>
+
+<!-- ============ IN DEPTH ============ -->
+<div id="depth" class="view">
+<div class="depth-wrap">
+<nav class="toc" id="toc">
+  <h4>Contents</h4>
+  <a href="#intro">1 · A Name Across Centuries</a>
+  <a href="#sage">2 · The Medieval Sage</a>
+  <a href="#italy">3 · The Italian Branches</a>
+  <a href="#salonica">4 · Salonica</a>
+  <a href="#palestine">5 · Move to Palestine</a>
+  <a href="#descendants">6 · The Descendants</a>
+  <a href="#chronology">7 · Chronology</a>
+  <a href="#sources">8 · Sources &amp; Uncertainty</a>
+</nav>
+<div>
+
+<section class="chap" id="intro">
+  <div class="chapno">CHAPTER ONE</div>
+  <h2>A Name Across Seven Centuries</h2>
+  <p>Recanati is a place-name. It belongs to a hill town in the Marche, in the old Papal States, and was carried by the Jews who lived there and later by their descendants in Ferrara, Livorno, Pesaro, Venice, Salonica and Tel Aviv. Hebrew transliteration gives <b>Rekanati</b>; one Venetian branch hyphenated it to <b>Recanati Zucconi</b>.</p>
+  <div class="box"><span class="bt">A note on names and dates</span>The variants come from one place-derived surname and do not always mean a single lineage. Where sources disagree on a date, the alternatives are listed in Chapter Eight rather than quietly reconciled.</div>
+  <p>Within one genealogy the story runs from 13th-century biblical exegesis to the tobacco warehouses of Ottoman Salonica and on to the boardroom of a modern Israeli bank. Reference works name the kabbalist <b>Menahem ben Benjamin Recanati</b> as the family's most distinguished ancestor; the modern Recanatis of Greece and Israel trace themselves to <b>Samuel and Bayya Recanati</b> of Salonica, whose five children were born in the late 19th century.</p>
+  <p>That double anchoring — a scholarly lineage in Italy and a commercial dynasty in the Ottoman Mediterranean — makes the family a revealing case study in Sephardic and Italian Jewish history: a name, a religious reputation and a habit of communal leadership carried across every frontier.</p>
+  <h3>Two cautions</h3>
+  <ul>
+    <li><b>The record is uneven.</b> The sage is known almost only through his writings; the modern family through newspapers, community records and corporate histories.</li>
+    <li><b>Descent is partly tradition.</b> The generations between the 14th and 17th centuries cannot be reconstructed link by link.</li>
+  </ul>
+</section>
+
+<section class="chap" id="sage">
+  <div class="chapno">CHAPTER TWO</div>
+  <h2>The Medieval Sage of Recanati</h2>
+  <p>Menahem ben Benjamin Recanati was born and died in Recanati, on the Adriatic side of the Marche. He was the only Italian of his generation to devote most of his writing to Kabbalah and is usually called the first Italian kabbalist to adopt the <b>theosophical-theurgical</b> mysticism developed in 13th-century Spain.</p>
+  <p><b>Dates:</b> most often c. 1250–c. 1310; some works prefer 1223–1290; the <i>Encyclopaedia Judaica</i> says late 13th / early 14th century. A legend in Gedaliah ibn Yahya's <i>Shalshelet ha-Kabbalah</i> says he was unlearned for much of his life until suddenly granted wisdom — a hagiographic motif, not biography.</p>
+  <h3>The works</h3>
+  <p>His only strictly legal work is the <i>Piskei Recanati</i>. Everything else is exegetical or mystical. The Torah commentary, <i>Perush al ha-Torah</i>, reads scripture as a veil over mystical meaning and records visions he claimed to have experienced. The <i>Jewish Encyclopedia</i> says Pico della Mirandola translated it into Latin — showing how fast Recanati's mysticism entered Christian Renaissance reading.</p>
+  <table>
+    <tr><th>WORK</th><th>GENRE</th><th>FIRST PRINTING</th><th>NOTE</th></tr>
+    <tr><td><i>Piskei Recanati</i></td><td>Halakhic rulings</td><td>Manuscript; later editions</td><td>His only halakhic work; cited by later Italian decisors</td></tr>
+    <tr><td><i>Perush al ha-Torah</i></td><td>Kabbalistic Torah commentary</td><td>Venice, 1523</td><td>Printed by Daniel Bomberg; reissued with Mordecai Jaffe's supercommentary, Lublin 1595</td></tr>
+    <tr><td><i>Perush ha-Tefillot</i></td><td>Commentary on the liturgy</td><td>Constantinople, 1543–44</td><td>Printed together with <i>Ta'ame ha-Mitzvot</i></td></tr>
+    <tr><td><i>Ta'ame ha-Mitzvot</i></td><td>Reasons for the commandments</td><td>Constantinople, 1543–44</td><td>Reprinted Basel, 1581</td></tr>
+    <tr><td><i>Piskei Hilkot</i></td><td>Halakhic rulings</td><td>Bologna, 1538</td><td>A second collection of legal decisions</td></tr>
+  </table>
+  <div class="box"><span class="bt">The character of his Kabbalah</span>A compiler as much as an original thinker: he quotes the German pietists (Judah he-Hasid, Eleazar of Worms) beside Spanish kabbalists such as Nahmanides, and studied logic and philosophy to defend Kabbalah by argument. His sanctity was renowned, but his influence on later generations exceeded that on his contemporaries.</div>
+  <h3>Legacy</h3>
+  <p>Later kabbalists treated him as foundational; his commentary drew supercommentaries and manuscripts circulated widely in Italy. Moshe Idel notes that the family's preservation of his work is itself evidence of his centrality. His memory became family capital: a branch of the Finzi family bore the cognomen “da Recanati,” and modern Recanatis see themselves as heirs to a distinguished rabbinical line.</p>
+</section>
+
+<section class="chap" id="italy">
+  <div class="chapno">CHAPTER THREE</div>
+  <h2>The Italian Branches</h2>
+  <p>Reference works describe an Italian family of scholars, physicians, merchants and financiers, especially prominent in the 17th century. On origin they differ: the <i>Encyclopaedia Judaica</i> says “originally from Spain”; the <i>Encyclopedia of Jews in the Islamic World</i> points to central Italy — Tuscany, Livorno and the Marche. Both can be true: the surname is local, but Sephardic exiles of 1492 settled in the Marche and in Livorno, and later generations may have absorbed that ancestry.</p>
+
+  <h3>Chart I · The principal branches</h3>
+  <div class="tree">
+    <div class="node root"><b>Menahem ben Benjamin Recanati</b>Kabbalist &amp; halakhic authority<br><i>c. 1250 – c. 1310 · Recanati</i></div>
+    <div class="vline dash"></div>
+    <div class="kids dash">
+      <div class="kid"><div class="node inferred"><b>Ferrara</b>Rabbinical dynasty<br><i>early 17th – 19th c.</i></div></div>
+      <div class="kid"><div class="node inferred"><b>Livorno &amp; the Marche</b>Pesaro, Livorno, Ancona; scholars &amp; physicians<br><i>16th – 19th c.</i></div></div>
+      <div class="kid"><div class="node inferred"><b>Salonica</b>Samuel &amp; Bayya; commerce &amp; tobacco<br><i>19th – 20th c.</i></div></div>
+    </div>
+    <div class="legend"><span></span>attested descent <span class="d"></span>traditional or inferred connection</div>
+  </div>
+
+  <h3>Ferrara: a rabbinical dynasty</h3>
+  <p><b>Shabbetai Elhanan Recanati</b> was rabbi of Ferrara when the ghetto was established in 1624, founding a dynasty that passed father to son for most of two centuries. His son <b>Menahem</b> wrote responsa; Menahem's son <b>Judah Hayyim</b> led the Sephardi community; his son, another <b>Shabbetai Elhanan</b> (d. 1738), left responsa and approbations in the works of Aboab, Lampronti, Olmo and Morpurgo. <b>Moses</b> was rabbi by 1730.</p>
+  <p><b>Jacob Hayyim Recanati</b> (1758–1824), born in Pesaro, began as a schoolteacher in Ferrara and served as rabbi in Siena, Acqui, Moncalvo, Finale, Carpi, Verona and Venice — grammarian, mathematician, poet and preacher. Works include <i>Piskei Recanati ha-Aharonim</i> (Livorno, 1813) and <i>Ya'ir Nativ</i> (Dessau, 1818), on the Hamburg Reform Temple's organ. His son <b>Emanuele (Menahem)</b> (1796–1864) became a physician in Verona and wrote a Hebrew grammar in Latin and two Hebrew–Italian dictionaries.</p>
+
+  <h3>Chart II · The Ferrara dynasty</h3>
+  <div class="tree chain">
+    <div class="gen"><span class="g">01</span><div class="node root"><b>Shabbetai Elhanan</b><i>early 17th c.</i> · rabbi of Ferrara, 1624</div></div><div class="vline"></div>
+    <div class="gen"><span class="g">02</span><div class="node"><b>Menahem</b><i>17th c.</i> · rabbi; responsa</div></div><div class="vline"></div>
+    <div class="gen"><span class="g">03</span><div class="node"><b>Judah Hayyim</b><i>late 17th c.</i> · Sephardi community</div></div><div class="vline"></div>
+    <div class="gen"><span class="g">04</span><div class="node"><b>Shabbetai Elhanan</b><i>d. 1738</i> · Sephardi community</div></div><div class="vline"></div>
+    <div class="gen"><span class="g">05</span><div class="node"><b>Moses</b><i>rabbi by 1730</i></div></div><div class="vline dash"></div>
+    <div class="gen"><span class="g">06</span><div class="node inferred"><b>Isaac Samuel</b><i>placement inferred</i></div></div><div class="vline"></div>
+    <div class="gen"><span class="g">07</span><div class="node"><b>Jacob Hayyim</b><i>1758–1824</i> · Siena, Carpi, Verona, Venice</div></div><div class="vline"></div>
+    <div class="gen"><span class="g">08</span><div class="node"><b>Emanuele (Menahem)</b><i>1796–1864</i> · physician, Verona</div></div>
+  </div>
+  <p class="note">Isaac Samuel is named as Jacob Hayyim's father in the Jewish Encyclopedia; the Encyclopaedia Judaica calls Jacob Hayyim Moses's grandson — so his placement is inferred.</p>
+
+  <h3>Livorno, Pesaro and the Marche</h3>
+  <p>Pesaro in 1626 had the bankers Lazzaro and Elia Recanati, along with Isaac di Salvatore, Jacob and Abramo Recanati. Giuseppe Samuele Recanati (1807–1894) held Pesaro's rabbinate. Rome had a Shabbetai Recanati and a Maestro Joab (1553); Santa Vittoria near Fermo, a Jehiel ben Joab (15th c.). Livorno — the great Tuscan Sephardic free port and Hebrew printing centre — printed Jacob Hayyim's work in 1813, tying the family to the Livornese rabbinate and entangling its Italian and Sephardic strands long before Salonica.</p>
+
+  <h3>A different Recanati: the Venetian patriciate</h3>
+  <p>The Recanati (later Recanati Zucconi) entered the Venetian patriciate on <b>24 February 1697</b> (Senate 157–31; Maggior Consiglio 594–154). Probably from Badia nel Polesine near Rovigo, they grew rich moving foodstuffs during the War of the Interdict. Giacomo, an attorney, married Lattanzio Zucconi's daughter in 1684, financing entry into the Libro d'Oro. The line soon died out: the last, Antonio, was a Capuchin friar, and his sister Laura carried the name into the Giustinian family in 1712. Usually treated as distinct from the Jewish Recanatis.</p>
+
+  <h3>Amadeo Jedidiah and Maimonides</h3>
+  <p>In 1583 Amadeo (Jedidiah) ben Moses Recanati translated Maimonides' <i>Guide of the Perplexed</i> into Italian as <i>Erudizione dei Confusi</i>, dedicated to the kabbalist Menahem Azariah da Fano.</p>
+
+  <h3>The branches at a glance</h3>
+  <table>
+    <tr><th>BRANCH</th><th>CENTRE</th><th>FLOWERING</th><th>CHARACTER</th></tr>
+    <tr><td>Medieval</td><td>Recanati, Marche</td><td>13th–14th c.</td><td>Kabbalist; emblematic ancestor</td></tr>
+    <tr><td>Ferrara</td><td>Ferrara</td><td>1624–19th c.</td><td>Six generations of rabbis</td></tr>
+    <tr><td>Marche &amp; Livorno</td><td>Pesaro, Livorno, Ancona</td><td>16th–19th c.</td><td>Bankers, physicians, lexicographers, printers</td></tr>
+    <tr><td>Venice</td><td>Venice</td><td>1697–1712</td><td>Recanati Zucconi patricians; probably separate</td></tr>
+    <tr><td>Salonica</td><td>Thessaloniki</td><td>19th–20th c.</td><td>Tobacco, trade, Zionism; the modern dynasty</td></tr>
+  </table>
+</section>
+
+<section class="chap" id="salonica">
+  <div class="chapno">CHAPTER FOUR</div>
+  <h2>Salonica: Samuel, Bayya and Their Children</h2>
+  <p>Salonica was the only Jewish-majority city in Europe in the late Ottoman period and the chief refuge of the Spanish exiles of 1492. The Recanatis were among its small commercial elite, members of the <b>Qiyanah (Kiyana) synagogue</b> in the Rogos quarter near the government offices. By 1900 they owned a thriving tobacco business; Leon managed the <b>Fumero Tobacco Company</b> for years. Leon met his wife <b>Matilda Saporta</b> through Benot Yisra'el, a women's group he helped found.</p>
+
+  <h3>Chart III · Samuel &amp; Bayya and their five children</h3>
+  <div class="tree">
+    <div class="node root"><b>Samuel · Bayya Recanati</b><i>Salonica</i></div>
+    <div class="vline"></div>
+    <div class="kids">
+      <div class="kid"><div class="node"><b>Zechariah</b><i>eldest son</i><br>Founded a trading agency; died young of pneumonia in Switzerland</div></div>
+      <div class="kid"><div class="node"><b>Avraham Shemu'el</b><i>1888–1980</i><br>Journalist, Zionist leader, deputy mayor</div></div>
+      <div class="kid"><div class="node"><b>Yehuda Leon</b><i>1889–1945</i><br>Merchant, banker; founder of Israel Discount Bank</div></div>
+      <div class="kid"><div class="node lost"><b>Rivqa</b><i>d. Auschwitz</i><br>Zionist activist — Mizrahi, Tehiyya, Maccabi</div></div>
+      <div class="kid"><div class="node"><b>Raphael</b><i>youngest son</i><br>Worked for Greek firms in Italy; died young in Naples</div></div>
+    </div>
+  </div>
+
+  <h3>Avraham Shemu'el — journalist and Zionist</h3>
+  <p>Born 17 February 1888. He left the Alliance Israélite Universelle school over its assimilationist ideas and taught himself Judeo-Spanish, Greek, German, French, English and Jewish history. Writing for <i>El Avenir</i> by 1906, he later contributed to several Salonica papers and corresponded for London's <i>Jewish Chronicle</i> and Berlin's <i>Die Welt</i>.</p>
+  <ul>
+    <li><b>1911</b> — leads Maccabi, building it into a mass youth movement</li>
+    <li><b>1915</b> — with Rivqa, breaks with the Zionist establishment; helps found Tehiyya</li>
+    <li><b>1917</b> — founds the French-language bi-weekly <i>Pro Israël</i>, edits it ten years</li>
+    <li><b>1925</b> — helps Jabotinsky found the Revisionist Party; also a Mizrahi founder</li>
+    <li><b>1929</b> — deputy mayor of Salonica, rare for a Jew in interwar Greece</li>
+    <li><b>Late 1933</b> — moves to Palestine; later elected to the first Knesset (Herut), chairs Public Services Committee</li>
+    <li><b>3 March 1980</b> — dies in Tel Aviv</li>
+  </ul>
+  <p>With his wife Dodon (née Hason, b. Štip 1898) he had three children: <b>Shemu'el</b> (banker), <b>David Avraham</b> (Irgun commander at the capture of Jaffa; editor of <i>Zikhron Saloniqi</i>) and <b>Bela</b>. At his initiative Tel Aviv's Salonicans built the <b>Hekhal Yehuda synagogue</b>, named for his brother; it opened 15 May 1980.</p>
+
+  <h3>Yehuda Leon — teacher, merchant, banker</h3>
+  <p>Born 18 December 1889 (some say 1890). He taught at the École Franco-Allemande and entered business only after Zechariah's death, taking over the family's agency work and the Fumero company. He helped found Salonica's <b>B'nai B'rith</b> lodge (1911) and later led it; served repeatedly on the community council; represented Greek Jewry at the founding of the Jewish Agency (1929) and the World Jewish Congress in Geneva (1932, 1936); and was elected <b>president of the Salonica community in 1933</b>.</p>
+
+  <h3>The destruction of the community</h3>
+  <p>Germany occupied Greece in April 1941. In 1943 Salonica's Jews were ghettoised and deported, mostly to Auschwitz; of about 72,000, the great majority were murdered. <b>Rivqa Recanati and her family perished at Auschwitz.</b> Spanish nationality offered one escape: on 7 August 1943, 367 Spanish-protected Jews went to Bergen-Belsen, then Barcelona and Morocco, some later reaching Palestine.</p>
+  <div class="box"><span class="bt">The testimony of Elias Recanati</span>Born in Salonica on 30 March 1932 (Fortunoff Archive, 1992). His mother had held Spanish citizenship; his father kept an inherited Borsalino hat shop. The father hid and was later deported and killed in Poland. A courier took Elias, his mother and older brother to Athens on false papers; on Spanish passports they rode a German military train via Belgrade, Vienna and Paris to Spain, then Madrid, reaching Palestine in 1944.</div>
+  <div class="box"><span class="bt">Family tradition — unconfirmed</span>Tradition holds that the man who stayed and perished was a son of Leon, whose wife escaped with two boys through Spain. This closely matches Elias's account, but Leon and Matilda's four sons — Harry, Daniel, Yaakov and Raphael — all left with their parents in 1934–35. The man may belong to another Salonican branch or a different Leon. Only Salonica civil records or family testimony can settle it.</div>
+</section>
+
+<section class="chap" id="palestine">
+  <div class="chapno">CHAPTER FIVE</div>
+  <h2>1934–1935: The Move to Palestine</h2>
+  <p>Leon left Salonica at the end of 1934 — prompted by rising antisemitism, driven by Zionist conviction. Avraham had gone in late 1933; both had scouted Palestine for investing the family's capital, and they emigrated with much of the family's commercial wealth. Salonican immigrants helped build Tel Aviv (the Florentin quarter is their monument), and Leon arrived at the head of many port workers who became the core of Haifa's and Jaffa's port labour.</p>
+  <h3>The founding of the bank</h3>
+  <p>The often-told story: Leon found <b>seventy banks</b> in the country and not one run by Sephardim. On <b>5 April 1935</b> he founded the <b>Palestine Discount Bank Ltd.</b> in Tel Aviv with partners Yosef Albo and Moshe Carasso, with capital of 60,000 Palestine pounds. It opened in a small hotel on Nachlat Binyamin Street, focused on foreign trade and the Salonican immigrants, and drew Egyptian Jewish investment. Capital more than doubled in year one; it became one of Israel's three largest commercial banks.</p>
+  <div class="box"><span class="bt">The rescue of 1941–1944</span>Leon arranged small boats to carry Jews and Greek partisans secretly to Turkey, and is credited with saving hundreds of lives. The destruction of Salonica's community affected him deeply.</div>
+  <h3>Public life</h3>
+  <p>He sat on the executives of the Jewish National Fund, United Jewish Appeal and Jewish Agency; chaired the Qadima Club, Tel Aviv's Sephardi Community Council and the Organization of Greek Immigrants; and founded <b>Banim li-Gevulam</b>, which established Sephardi settlements such as Kfar Hittim and Beit Hanan. In 1938 he founded the scholarship fund <b>Qeren le-Mitlammedim</b>, and served on the boards of the Philharmonic and Habima Theatre. Working 18-hour days, he died on <b>13 October 1945</b>, aged 55. Israel issued a stamp in his honour in 1985.</p>
+  <h3>The bank after Leon</h3>
+  <table>
+    <tr><th>YEAR</th><th>EVENT</th></tr>
+    <tr><td>1946</td><td>Harry becomes managing director at 26</td></tr>
+    <tr><td>1949</td><td>Israel Discount Bank of New York established</td></tr>
+    <tr><td>1952</td><td>Renamed Israel Discount Bank; 40+ branches, 2nd-largest in the country</td></tr>
+    <tr><td>1969</td><td>Harry leaves, objecting to the share flotation and loss of Sephardic character</td></tr>
+    <tr><td>Early 1980s</td><td>Severe crisis brings state intervention</td></tr>
+    <tr><td>1982–86</td><td>Raphael chairs the bank</td></tr>
+    <tr><td>2003</td><td>Oudi, Leon, Judith Yovel and Elaine Recanati sell ~51.7% of IDB Holding to Nochi Dankner's group for $434m (valuation $840m) — ending 68 years</td></tr>
+    <tr><td>Today</td><td>Widely held; 112 branches in Israel; IDB Bank New York a key foreign holding</td></tr>
+  </table>
+</section>
+
+<section class="chap" id="descendants">
+  <div class="chapno">CHAPTER SIX</div>
+  <h2>The Descendants</h2>
+  <p>Leon and Matilda's four sons became leaders of Israeli business in the state's early decades, and in 1966 endowed the <b>Leon Recanati Graduate School of Business Administration</b> at Tel Aviv University in his memory.</p>
+
+  <h3>Chart IV · Descendants of Leon Yehuda Recanati</h3>
+  <div class="tree">
+    <div class="node root"><b>Leon Yehuda Recanati · Matilda Saporta</b><i>Salonica → Tel Aviv, 1934</i></div>
+    <div class="vline"></div>
+    <div class="kids">
+      <div class="kid"><div class="node"><b>Harry (Zechariah)</b><i>1918–2005</i><br>Managing director; left 1969; founded Ralli museums</div></div>
+      <div class="kid"><div class="node"><b>Daniel</b><i>1921–1984</i><br>CEO of the Discount Bank</div>
+        <div class="vline"></div>
+        <div class="sub"><div class="node"><b>Leon</b><i>b. 1948</i><br>IDB Holdings; Glen Rock</div><div class="node"><b>Yehudit Yovel</b>Founder, NATAL</div></div></div>
+      <div class="kid"><div class="node"><b>Yaakov</b><i>1923–2003</i><br>Palmach/IDF; El-Yam shipping</div>
+        <div class="vline"></div>
+        <div class="sub"><div class="node"><b>Leon Yehuda</b></div><div class="node"><b>David</b></div></div></div>
+      <div class="kid"><div class="node"><b>Raphael</b><i>1924–1999</i><br>Shipping magnate; bank chairman 1982–86</div>
+        <div class="vline"></div>
+        <div class="sub"><div class="node"><b>Oudi (Yehuda)</b>IDB New York</div><div class="node"><b>Michael</b><i>1957–2015</i><br>Philanthropist</div></div></div>
+    </div>
+    <p class="note">Avraham Shemu'el's children (Shemu'el, David Avraham, Bela) are described in Chapter Four but omitted here for clarity.</p>
+  </div>
+
+  <h3>The four sons</h3>
+  <ul>
+    <li><b>Harry</b> (b. 8 Jan 1918) joined the bank in 1937, ran it after his father; left 1969 (separation complete 1970); later founded the Ralli museums.</li>
+    <li><b>Daniel</b> (b. 25 Oct 1921) chief executive of the Discount Bank; died 1984.</li>
+    <li><b>Yaakov</b> (b. 23 Mar 1923) served in the Haganah, Palmach and IDF, then managed the El-Yam shipping company.</li>
+    <li><b>Raphael</b> (b. 1924) founded the Israel-America Shipping Line in 1948 — later the Overseas Shipholding Group — and chaired the bank 1982–86.</li>
+  </ul>
+  <h3>The third generation</h3>
+  <p><b>Leon</b> (b. 1948, son of Daniel) became deputy CEO in 1979, then controlled IDB Holdings; chaired Delek Israel Fuel, Clal and Discount Investment Corp.; sold IDB in 2003 after cousin Oudi moved to Switzerland; founded the Glen Rock Israel Group; and in 2011 founded the <b>Salonika and Greece Jewry Heritage Center</b> in Petah Tikva. <b>Yehudit (Judith Yovel Recanati)</b> founded and chairs <b>NATAL</b>, the Israel Trauma Center for Victims of Terror and War. Raphael's sons were <b>Oudi</b>, who ran the New York branch, and <b>Michael</b> (1957–2015), businessman and philanthropist.</p>
+  <h3>Philanthropy and memory</h3>
+  <ul>
+    <li>Leon the elder: scholarship funds in Salonica and Palestine for Sephardic students</li>
+    <li>His sons: Recanati Business School, Tel Aviv University (1966)</li>
+    <li>Raphael: Dina and Raphael Recanati Professorship in Medicine, Harvard; gifts to Beth Israel, New York; the Raphael Recanati International School at Reichman University</li>
+    <li>Hekhal Yehuda synagogue, Tel Aviv (1980) and the Heritage Center (2011) preserve the world of Salonica</li>
+  </ul>
+</section>
+
+<section class="chap" id="chronology">
+  <div class="chapno">CHAPTER SEVEN</div>
+  <h2>Chronology</h2>
+  <p class="note">Some dates are approximate or disputed; see Chapter Eight.</p>
+  <div class="era-h">THE MEDIEVAL AND EARLY MODERN FAMILY</div>
+  <div class="tl">
+    <div class="ev"><span class="y">c.1250</span><div class="t">Birth of Menahem ben Benjamin Recanati</div><div class="d">Recanati, Marche; some sources give 1223</div></div>
+    <div class="ev"><span class="y">13th c.</span><div class="t">Piskei Recanati and the Torah commentary</div><div class="d">The works that made his reputation</div></div>
+    <div class="ev"><span class="y">1523</span><div class="t">Perush al ha-Torah printed in Venice</div><div class="d">By Daniel Bomberg; among the earliest printed Kabbalah</div></div>
+    <div class="ev"><span class="y">1543</span><div class="t">Ta'ame ha-Mitzvot &amp; Perush ha-Tefillot</div><div class="d">Constantinople, 1543–44; Basel 1581</div></div>
+    <div class="ev"><span class="y">1583</span><div class="t">Amadeo Recanati translates Maimonides</div><div class="d"><i>Erudizione dei Confusi</i></div></div>
+    <div class="ev"><span class="y">1624</span><div class="t">Ferrara ghetto established</div><div class="d">Shabbetai Elhanan is rabbi; six-generation dynasty begins</div></div>
+    <div class="ev"><span class="y">1697</span><div class="t">Recanati Zucconi join the Venetian patriciate</div><div class="d">24 February; probably a separate line</div></div>
+    <div class="ev"><span class="y">1738</span><div class="t">Death of Shabbetai Elhanan Recanati</div><div class="d">Rabbi of Ferrara's Sephardi community</div></div>
+    <div class="ev"><span class="y">1758</span><div class="t">Birth of Jacob Hayyim Recanati</div><div class="d">Pesaro</div></div>
+    <div class="ev"><span class="y">1813</span><div class="t">Piskei Recanati ha-Aharonim published</div><div class="d">Livorno</div></div>
+    <div class="ev"><span class="y">1824</span><div class="t">Death of Jacob Hayyim Recanati</div><div class="d">27 February</div></div>
+    <div class="ev"><span class="y">1864</span><div class="t">Death of Emanuele (Menahem) Recanati</div><div class="d">Physician and lexicographer, Verona</div></div>
+  </div>
+  <div class="era-h">SALONICA AND PALESTINE</div>
+  <div class="tl">
+    <div class="ev"><span class="y">1888</span><div class="t">Birth of Avraham Shemu'el</div><div class="d">17 February, Salonica</div></div>
+    <div class="ev"><span class="y">1889</span><div class="t">Birth of Yehuda Leon</div><div class="d">18 December; some say 1890</div></div>
+    <div class="ev"><span class="y">1911</span><div class="t">B'nai B'rith lodge founded in Salonica</div><div class="d">Leon a founder, later president</div></div>
+    <div class="ev"><span class="y">1917</span><div class="t">First issue of Pro Israël</div><div class="d">29 August; edited by Avraham</div></div>
+    <div class="ev"><span class="y">1929</span><div class="t">Avraham becomes deputy mayor of Salonica</div><div class="d"></div></div>
+    <div class="ev"><span class="y">1933</span><div class="t">Leon elected community president</div><div class="d">Avraham moves to Palestine late in the year</div></div>
+    <div class="ev"><span class="y">1934</span><div class="t">Leon emigrates to Palestine</div><div class="d">End of year, with his family</div></div>
+    <div class="ev"><span class="y">1935</span><div class="t">Palestine Discount Bank founded</div><div class="d">5 April, Tel Aviv; £P 60,000</div></div>
+    <div class="ev"><span class="y">1936</span><div class="t">Leon at World Jewish Congress, Geneva</div><div class="d"></div></div>
+    <div class="ev"><span class="y">1938</span><div class="t">Qeren le-Mitlammedim founded</div><div class="d">Scholarship fund</div></div>
+    <div class="ev"><span class="y">1943</span><div class="t">Deportation of Salonica's Jews</div><div class="d">Rivqa and her family perish at Auschwitz</div></div>
+    <div class="ev"><span class="y">1944</span><div class="t">Elias Recanati reaches Palestine</div><div class="d">Via Spain on Spanish passports</div></div>
+    <div class="ev"><span class="y">1945</span><div class="t">Death of Leon Recanati</div><div class="d">13 October, Tel Aviv</div></div>
+    <div class="ev"><span class="y">1948</span><div class="t">Raphael founds Israel-America Shipping Line</div><div class="d">Later Overseas Shipholding Group</div></div>
+    <div class="ev"><span class="y">1949</span><div class="t">Israel Discount Bank of New York</div><div class="d"></div></div>
+    <div class="ev"><span class="y">1966</span><div class="t">Leon Recanati Business School endowed</div><div class="d">Tel Aviv University</div></div>
+    <div class="ev"><span class="y">1980</span><div class="t">Avraham dies; Hekhal Yehuda opens</div><div class="d">3 March; 15 May</div></div>
+    <div class="ev"><span class="y">1982</span><div class="t">Raphael chairs the bank (to 1986)</div><div class="d"></div></div>
+    <div class="ev"><span class="y">1999</span><div class="t">Death of Raphael Recanati</div><div class="d">28 May, New York</div></div>
+    <div class="ev"><span class="y">2003</span><div class="t">Family sells IDB Holding stake</div><div class="d">19 May; ~51.7% for $434 million</div></div>
+    <div class="ev"><span class="y">2011</span><div class="t">Salonika &amp; Greece Jewry Heritage Center</div><div class="d">Petah Tikva, founded by Leon Recanati</div></div>
+  </div>
+</section>
+
+<section class="chap" id="sources">
+  <div class="chapno">CHAPTER EIGHT</div>
+  <h2>Sources and Notes on Uncertainty</h2>
+  <h3>Conflicting dates and attributions</h3>
+  <table>
+    <tr><th>QUESTION</th><th>VARIANT A</th><th>VARIANT B</th></tr>
+    <tr><td>Menahem ben Benjamin</td><td>1223–1290 (Wikipedia; Tzadikim)</td><td>c. 1250–c. 1310 (Seder Olam; academic)</td></tr>
+    <tr><td>Leon's birth</td><td>18 Dec 1889 (Lewental)</td><td>1890 (Wikipedia; Encyc. Judaica)</td></tr>
+    <tr><td>Harry's birth</td><td>8 Jan 1918 (Lewental)</td><td>1919 (harryrecanati.org)</td></tr>
+    <tr><td>Raphael's birth</td><td>2 Dec 1924 (Lewental)</td><td>12 Feb 1924 (Wikipedia)</td></tr>
+    <tr><td>Daniel's death</td><td>1984 (Lewental; Encyc. Judaica)</td><td>1985 (harryrecanati.org)</td></tr>
+    <tr><td>Year of emigration</td><td>1934 (Lewental; MERIP; Encyc. Judaica)</td><td>1935 (Wikipedia)</td></tr>
+  </table>
+  <p class="note">Where sources differ, the study generally follows Lewental's entry in the Encyclopedia of Jews in the Islamic World.</p>
+  <h3>On descent</h3>
+  <p>The tie between the medieval sage and the modern family is <b>asserted, not documented</b>. The <i>Encyclopedia of Jews in the Islamic World</i> counts him among the family's ancestors, and a bank anniversary medal calls Leon a scion of rabbis descended from him. But the <i>Jewish Encyclopedia</i>'s Italian genealogy omits the Salonica branch, and no source reconstructs the generations from the 14th century to Samuel and Bayya. A reader demanding documentary proof should treat the earlier and later chapters as two families of the same name. The Venetian Recanati Zucconi are probably separate.</p>
+  <h3>Sources</h3>
+  <ol class="sources">
+    <li><a href="https://www.jewishencyclopedia.com/articles/12615" target="_blank">Recanati — The Jewish Encyclopedia</a></li>
+    <li><a href="https://referenceworks.brillonline.com/entries/encyclopedia-of-jews-in-the-islamic-world/recanati-family-SIM_0018290" target="_blank">Recanati Family — Encyclopedia of Jews in the Islamic World (Brill)</a></li>
+    <li><a href="https://www.academia.edu/7948503/Recanati_family" target="_blank">Lewental, “Recanati family” (2010)</a></li>
+    <li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/recanati" target="_blank">Recanati — Encyclopaedia Judaica</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Menahem_Recanati" target="_blank">Menahem Recanati — Wikipedia</a></li>
+    <li><a href="https://seder-olam.com/en/n/menachem-recanati/" target="_blank">Rabbi Menachem Recanati — Seder Olam</a></li>
+    <li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/recanati-menahem-ben-benjamin" target="_blank">Recanati, Menahem ben Benjamin — Encyclopaedia Judaica</a></li>
+    <li><a href="https://www.jewishpress.com/early-printing-of-rabbi-menachem-recanati/" target="_blank">Early Printing of Rabbi Menachem Recanati — The Jewish Press</a></li>
+    <li><a href="https://cincinnatijudaicafund.com/Detail/objects/1015" target="_blank">IDB Anniversary Medal Honoring Leon Recanati</a></li>
+    <li><a href="https://it.wikipedia.org/wiki/Recanati_(famiglia)" target="_blank">Recanati (famiglia) — Italian Wikipedia</a></li>
+    <li><a href="https://fortunoff.library.yale.edu/podcast/profiles/recanati/" target="_blank">Elias Recanati — Fortunoff Archive, Yale</a></li>
+    <li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/recanati-abraham-samuel" target="_blank">Recanati, Abraham Samuel — Encyclopaedia Judaica</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Leon_Yehuda_Recanati" target="_blank">Leon Yehuda Recanati — Wikipedia</a></li>
+    <li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/recanati-leon" target="_blank">Recanati, Leon — Encyclopaedia Judaica</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/History_of_the_Jews_in_Thessaloniki" target="_blank">History of the Jews in Thessaloniki — Wikipedia</a></li>
+    <li><a href="https://merip.org/1986/09/private-capital-in-israel/" target="_blank">Private Capital in Israel — MERIP</a></li>
+    <li><a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/salonika" target="_blank">Salonika — Encyclopaedia Judaica</a></li>
+    <li><a href="https://jewishvirtuallibrary.org/leon-recanati" target="_blank">Leon Recanati — Jewish Virtual Library</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Israel_Discount_Bank" target="_blank">Israel Discount Bank — Wikipedia</a></li>
+    <li><a href="https://harryrecanati.org/" target="_blank">Harry Recanati — harryrecanati.org</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Raphael_Recanati" target="_blank">Raphael Recanati — Wikipedia</a></li>
+    <li><a href="https://en.globes.co.il/en/article-635352" target="_blank">IDB deal signed: Nochi Dankner takes control — Globes</a></li>
+    <li><a href="https://markets.ft.com/data/equities/tearsheet/profile?s=DSCT:TLV" target="_blank">Israel Discount Bank profile — Financial Times</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Michael_Recanati" target="_blank">Michael Recanati — Wikipedia</a></li>
+    <li><a href="https://www.runi.ac.il/media/ydelbdig/ba-brochure_2023_final.pdf" target="_blank">Raphael Recanati International School — Reichman University</a></li>
+  </ol>
+</section>
+
+</div></div>
+</div>
+</main>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <div class="mbar"><span class="mt" id="mtitle">IN DEPTH</span><span><button onclick="openInDepth()">Open in In-Depth view</button> <button onclick="closeModal()" aria-label="Close">✕ Close</button></span></div>
+    <div class="mbody" id="mbody"></div>
+    <div class="mfoot"><button id="prevBtn" onclick="step(-1)">‹ Previous</button><button id="nextBtn" onclick="step(1)">Next ›</button></div>
+  </div>
+</div>
+
+<footer>An independent research synthesis compiled December 2026 · Not an official publication of the Recanati family or any institution named.</footer>
+
+<script>
+const order=['intro','sage','italy','salonica','palestine','descendants','chronology','sources'];
+let current=null;
+function showView(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active',e.id===v));
+  document.getElementById('btnGlance').classList.toggle('active',v==='glance');
+  document.getElementById('btnDepth').classList.toggle('active',v==='depth');
+  document.getElementById('btnGlance').setAttribute('aria-selected',v==='glance');
+  document.getElementById('btnDepth').setAttribute('aria-selected',v==='depth');
+  window.scrollTo({top:0});
+}
+function openModal(id){
+  const src=document.getElementById(id); if(!src) return;
+  current=id;
+  const body=document.getElementById('mbody');
+  body.innerHTML='';
+  const clone=src.cloneNode(true); clone.removeAttribute('id');
+  body.appendChild(clone);
+  document.getElementById('mtitle').textContent=src.querySelector('.chapno').textContent+' · IN DEPTH';
+  const i=order.indexOf(id);
+  document.getElementById('prevBtn').style.visibility=i>0?'visible':'hidden';
+  document.getElementById('nextBtn').style.visibility=i<order.length-1?'visible':'hidden';
+  const ov=document.getElementById('overlay');
+  ov.classList.add('open'); ov.setAttribute('aria-hidden','false'); ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  const ov=document.getElementById('overlay');
+  ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+function step(d){const i=order.indexOf(current)+d; if(i>=0&&i<order.length) openModal(order[i]);}
+function openInDepth(){
+  const id=current; closeModal(); showView('depth');
+  setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth'}),50);
+}
+document.querySelectorAll('[data-open]').forEach(el=>{
+  el.addEventListener('click',()=>openModal(el.dataset.open));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(el.dataset.open);}});
+});
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal();});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('overlay').classList.contains('open')) return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='ArrowRight')step(1);
+  if(e.key==='ArrowLeft')step(-1);
+});
+// TOC highlight
+const links=[...document.querySelectorAll('#toc a')];
+const obs=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}})},{rootMargin:'-30% 0px -60% 0px'});
+order.forEach(id=>obs.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
